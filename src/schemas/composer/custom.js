@@ -2,7 +2,7 @@ import { schemaComposer } from 'graphql-compose'
 import { UserTC } from '../composer/user'
 import { UserSessionTC } from '../composer/userSession'
 import ProductTC from './product';
-import HtmlBlockGroupTC from './htmlBlockGroup';
+import HtmlBlockTC from './htmlBlock';
 import RecipeTC from './recipe';
 import CategoryTC from './category';
 import BlogTC from './blog';
@@ -42,13 +42,11 @@ export const CategoryFeatureTC = schemaComposer.createObjectTC({
 })
 
 
-export const EventHomeTC = schemaComposer.createObjectTC({
-  name: 'EventModel',
+export const BlockHomeTC = schemaComposer.createObjectTC({
+  name: 'BlockHome',
   fields: {
-    eventLeft: HtmlBlockGroupTC,
-    urlVideo: "String",
-    eventRightActive: "String",
-    bannerGroup: BannerGroupTC
+    block: HtmlBlockTC,
+    blockSecond: HtmlBlockTC
   }
 })
 

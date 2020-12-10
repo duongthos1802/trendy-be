@@ -15,13 +15,12 @@ import { ProductTC } from './product'
 import { PageTC } from './page'
 import { CustomerTC } from './customer'
 
-
 // customs
 import {
   UserPermissonTC,
   AuthAdminTC,
   CategoryFeatureTC,
-  EventHomeTC,
+  BlockHomeTC,
   SearchProductTC,
   SearchRecipeTC,
   SearchCategoryTC,
@@ -56,7 +55,7 @@ export default {
   UserPermissonTC,
   AuthAdminTC,
   CategoryFeatureTC,
-  EventHomeTC,
+  BlockHomeTC,
   SearchProductTC,
   SearchRecipeTC,
   SearchCategoryTC,
