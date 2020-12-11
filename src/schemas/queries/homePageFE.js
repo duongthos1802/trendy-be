@@ -42,6 +42,7 @@ export default {
     }
   },
 
+  //Done getBlockHomePage
   getBlockHomePage: {
     type: composer.BlockHomeTC,
     args: {
@@ -86,6 +87,37 @@ export default {
         }
 
         return blockHome
+
+      } catch (error) {
+        throw new Error(error)
+      }
+    }
+  },
+
+  // Done getIntroduceBlock
+  getIntroduceBlock: {
+    type: composer.BlockTC,
+    args: {
+      where: 'JSON'
+    },
+    resolve: async (_, { where }, context, info) => {
+      try {
+
+        // 1. get config home page
+        const config = await pageHelper.getConfigHomePage()
+
+        if (!config || !config.configIntroduce) {
+          return null
+        }
+
+        // 2. get Introduce by config
+        return await composer.HtmlBlockTC.getResolver(
+          RESOLVER_FIND_BY_ID
+        ).resolve({
+          args: {
+            _id: config.configIntroduce.key
+          }
+        })
 
       } catch (error) {
         throw new Error(error)
