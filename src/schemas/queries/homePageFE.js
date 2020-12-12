@@ -11,6 +11,7 @@ import { pageHelper } from '../../models/extensions'
 import { CATEGORY_FEATURE_COUNT, PRODUCT_IN_CATEGORY_FEATURE_COUNT, RECIPE_IN_CATEGORY_FEATURE_COUNT } from '../../constants'
 import CategoryTC from '../composer/category'
 import { PRODUCT_STATUS, RECIPE_STATUS, CATEGORY_OPTION, CATEGORY_STATUS } from '../../constants/enum'
+import { CategoryOption } from '../composer/enum'
 
 export default {
   getBannerHomePage: {
@@ -260,4 +261,37 @@ export default {
       }
     }
   },
+  categoryProduct: {
+    type: [composer.CategoryTC],
+    args: {
+      where: 'JSON'
+    },
+    resolve: async (_, { where }, context, info) => {
+      // query
+      try {
+
+        let cateProduct = []
+
+        const listCateProduct = await composer.CategoryTC.getResolver(
+          RESOLVER_FIND_MANY
+        ).resolve({
+          args: {
+            filter: {
+              option: CATEGORY_OPTION.PRODUCT,
+              status: CATEGORY_STATUS.PUBLISHED
+            }
+          }
+        })
+
+        if (listCateProduct && listCateProduct.length) {
+          cateProduct = listCateProduct.filter((item => item.parentId))
+        }
+
+        return cateProduct
+
+      } catch (error) {
+        throw new Error(error)
+      }
+    }
+  }
 }
