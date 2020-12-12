@@ -36,6 +36,12 @@ const Product = new Schema(
     ],
     pictures: {
       type: [String]
+    },
+    application: {
+      type: String
+    },
+    recipeSuggestion: {
+      type: String
     }
   },
   { collection: 'products' }
