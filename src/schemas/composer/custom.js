@@ -35,8 +35,7 @@ export const CategoryFeatureTC = schemaComposer.createObjectTC({
     name: 'String!',
     slug: 'String',
     option: 'String',
-    products: [ProductTC],
-    recipes: [RecipeTC]
+    products: [ProductTC]
   }
 })
 

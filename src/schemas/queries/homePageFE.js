@@ -43,7 +43,7 @@ export default {
     }
   },
 
-  //Done getBlockHomePage
+  // Done getBlockHomePage
   getBlockHomePage: {
     type: composer.BlockHomeTC,
     args: {
@@ -141,15 +141,18 @@ export default {
         let idWhereClause = []
         if (config) {
           const {
-            // configCategory,
+            configCategory,
             configCategorySecond,
-            configCategoryThird,
-            configCategoryFour
+            configCategoryThird
           } = config
 
 
 
-          if (configCategorySecond || configCategoryThird || configCategoryFour) {
+          if (configCategory || configCategorySecond || configCategoryThird) {
+
+            if (configCategory && configCategory.key) {
+              idWhereClause.push(configCategory.key)
+            }
 
             if (configCategorySecond && configCategorySecond.key) {
               idWhereClause.push(configCategorySecond.key)
@@ -158,15 +161,10 @@ export default {
             if (configCategoryThird && configCategoryThird.key) {
               idWhereClause.push(configCategoryThird.key)
             }
-
-            if (configCategoryFour && configCategoryFour.key) {
-              idWhereClause.push(configCategoryFour.key)
-            }
-
           }
         }
 
-        // 1. get first 2 category
+        // 1. get first 1 category
         let categories = []
         let indexId = 0
 
@@ -227,20 +225,6 @@ export default {
             })
           }
 
-          if (categories[index] === CATEGORY_OPTION.RECIPE) {
-            listRecipes = await composer.RecipeTC.getResolver(
-              RESOLVER_FIND_MANY
-            ).resolve({
-              args: {
-                filter: {
-                  category: productFilter,
-                  status: RECIPE_STATUS.PUBLISHED
-                },
-                limit: RECIPE_IN_CATEGORY_FEATURE_COUNT
-              }
-            })
-          }
-
           resultData.push({
             _id: categories[index]._id,
             index: categories[index].index,
@@ -249,7 +233,6 @@ export default {
             image: categories[index].image,
             slug: categories[index].slug,
             products: listProducts,
-            recipes: listRecipes
           })
 
           index++
@@ -261,6 +244,8 @@ export default {
       }
     }
   },
+
+  // Done categoryProduct
   categoryProduct: {
     type: [composer.CategoryTC],
     args: {
