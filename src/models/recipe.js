@@ -37,10 +37,6 @@ const Recipe = new Schema(
     method: {
       type: String
     },
-    level: {
-      type: String,
-      enum: Object.values(RECIPE_LEVEL)
-    },
     images: [
       {
         type: Schema.Types.ObjectId,
@@ -49,16 +45,6 @@ const Recipe = new Schema(
     ],
     pictures: {
       type: [String]
-    },
-    picturesThumbnails: {
-      type: [String]
-    },
-    viewCount: {
-      type: Number,
-      default: 0
-    },
-    videoUrl: {
-      type: String
     }
   },
   { collection: 'recipes' }
