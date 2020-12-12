@@ -13,8 +13,7 @@ import {
   RECIPE_UPLOAD_PATH,
   HTML_BLOCK_UPLOAD_PATH,
   UPLOAD_TYPE,
-  BLOG_UPLOAD_PATH,
-  VIDEO_UPLOAD_PATH
+  BLOG_UPLOAD_PATH
 } from '../constants/image'
 import { RESOLVER_CREATE_ONE } from '../constants/resolver'
 // helpers
@@ -34,8 +33,6 @@ const generatePathFileByType = (type) => {
       return HTML_BLOCK_UPLOAD_PATH
     case UPLOAD_TYPE.BLOG:
       return BLOG_UPLOAD_PATH
-    case UPLOAD_TYPE.VIDEO:
-      return VIDEO_UPLOAD_PATH
     default:
       return PRODUCT_UPLOAD_PATH
   }

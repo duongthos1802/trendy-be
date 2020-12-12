@@ -39,6 +39,9 @@ const Category = new Schema(
     image: {
       type: String
     },
+    imageMenu: {
+      type: String
+    },
     imageFile: {
       type: Schema.Types.ObjectId,
       ref: 'File'

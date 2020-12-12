@@ -13,14 +13,11 @@ export const CATEGORY_OPTION = {
   HOME: 'Home',
   PRODUCT: 'Product',
   RECIPE: 'Recipe',
-  VIDEO: 'Video',
-  SERVICE: 'Service',
   BLOG: 'Blog'
 }
 
 export const RECIPE_STATUS = {
   PUBLISHED: 'Published',
-  SUSPENDED: 'Suspended',
   DELETED: 'Deleted'
 }
 
@@ -32,18 +29,11 @@ export const RECIPE_LEVEL = {
 
 export const PRODUCT_STATUS = {
   PUBLISHED: 'Published',
-  SUSPENDED: 'Suspended',
   DELETED: 'Deleted'
 }
 
 export const BLOG_STATUS = {
   PUBLISHED: 'Published',
-  SUSPENDED: 'Suspended',
-  DELETED: 'Deleted'
-}
-export const VIDEO_STATUS = {
-  PUBLISHED: 'Published',
-  SUSPENDED: 'Suspended',
   DELETED: 'Deleted'
 }
 
@@ -61,9 +51,4 @@ export const FAQ_STATUS = {
 export const SORT_BY = {
   DATE_ASC: 'date_DSC',
   DATE_DESC: 'date_DESC'
-}
-
-export const EVENT_HOME_BY = {
-  BANNER: 'Banner',
-  VIDEO: 'Video'
 }

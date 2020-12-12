@@ -9,7 +9,6 @@ import { UserTC } from './user'
 import { HtmlBlockTC } from './htmlBlock'
 import { HtmlBlockGroupTC } from './htmlBlockGroup'
 import { FAQTC } from './faq'
-import { VideoTC } from './video'
 import { UserSessionTC } from './userSession'
 import { ProductTC } from './product'
 import { PageTC } from './page'
@@ -26,12 +25,10 @@ import {
   SearchCategoryTC,
   RecipeCustomTC,
   SearchBlogTC,
-  SearchVideoTC,
   TrendingTC,
   ProductCustomTC,
   SearchBlogFeaturesTC,
   BlogCustomTC,
-  VideoCustomTC,
   SearchCustomerTC
 } from './custom'
 
@@ -47,7 +44,6 @@ export default {
   RecipeTC,
   UserTC,
   UserSessionTC,
-  VideoTC,
   ProductTC,
   PageTC,
   HtmlBlockGroupTC,
@@ -61,12 +57,10 @@ export default {
   SearchCategoryTC,
   RecipeCustomTC,
   SearchBlogTC,
-  SearchVideoTC,
   TrendingTC,
   ProductCustomTC,
   SearchBlogFeaturesTC,
   BlogCustomTC,
-  VideoCustomTC,
   CustomerTC,
   SearchCustomerTC
 }

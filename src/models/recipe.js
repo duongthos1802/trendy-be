@@ -1,17 +1,7 @@
 import mongoose, { Schema } from 'mongoose'
 import timestamp from 'mongoose-timestamp'
-// import Double from '@mongoosejs/double'
 // constants
 import { RECIPE_STATUS, RECIPE_LEVEL } from '../constants/enum'
-
-// const RecipeIngredient = new Schema({
-//   item: {
-//     type: String
-//   },
-//   amount: {
-//     type: Double
-//   }
-// })
 
 const Recipe = new Schema(
   {

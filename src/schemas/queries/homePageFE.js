@@ -10,7 +10,7 @@ import {
 import { pageHelper } from '../../models/extensions'
 import { CATEGORY_FEATURE_COUNT, PRODUCT_IN_CATEGORY_FEATURE_COUNT, RECIPE_IN_CATEGORY_FEATURE_COUNT } from '../../constants'
 import CategoryTC from '../composer/category'
-import { PRODUCT_STATUS, RECIPE_STATUS, CATEGORY_OPTION, CATEGORY_STATUS, EVENT_HOME_BY } from '../../constants/enum'
+import { PRODUCT_STATUS, RECIPE_STATUS, CATEGORY_OPTION, CATEGORY_STATUS } from '../../constants/enum'
 
 export default {
   getBannerHomePage: {
@@ -96,7 +96,7 @@ export default {
 
   // Done getIntroduceBlock
   getIntroduceBlock: {
-    type: composer.BlockTC,
+    type: composer.HtmlBlockTC,
     args: {
       where: 'JSON'
     },

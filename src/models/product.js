@@ -24,35 +24,10 @@ const Product = new Schema(
       type: Schema.Types.ObjectId,
       ref: 'Category'
     },
-    application: {
-      type: String
-    },
-    attribute: {
-      type: String
-    },
-    packing: {
-      type: String
-    },
-    expirationDate: {
-      type: String
-    },
-    tutorial: {
-      type: String
-    },
-    preservation: {
-      type: String
-    },
     isPriority: {
       type: Boolean,
       default: false
     },
-    logo: {
-      type: String
-    },
-    recipes: [{
-      type: Schema.Types.ObjectId,
-      ref: 'Recipe'
-    }],
     images: [
       {
         type: Schema.Types.ObjectId,
@@ -61,14 +36,7 @@ const Product = new Schema(
     ],
     pictures: {
       type: [String]
-    },
-    picturesThumbnails: {
-      type: [String]
-    },
-    viewCount: {
-      type: Number,
-      default: 0
-    },
+    }
   },
   { collection: 'products' }
 )

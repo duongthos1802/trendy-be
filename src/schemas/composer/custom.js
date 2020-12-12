@@ -6,7 +6,6 @@ import HtmlBlockTC from './htmlBlock';
 import RecipeTC from './recipe';
 import CategoryTC from './category';
 import BlogTC from './blog';
-import VideoTC from './video';
 import BannerGroupTC from './bannerGroup';
 import CustomerTC from './customer';
 
@@ -119,23 +118,6 @@ export const SearchBlogFeaturesTC = schemaComposer.createObjectTC({
   },
 })
 
-export const SearchVideoTC = schemaComposer.createObjectTC({
-  name: "SearchVideo",
-  fields: {
-    category: CategoryTC,
-    items: [VideoTC],
-    total: "Int",
-  },
-})
-
-export const VideoCustomTC = schemaComposer.createObjectTC({
-  name: "VideoCustomTC",
-  fields: {
-    category: CategoryTC,
-    categoriesVideo: [CategoryTC],
-    videoTrending: VideoTC,
-  },
-})
 
 export const TrendingTC = schemaComposer.createObjectTC({
   name: "SearchTrending",
