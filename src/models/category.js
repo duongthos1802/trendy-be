@@ -23,6 +23,10 @@ const Category = new Schema(
       type: Schema.Types.ObjectId,
       ref: 'Category'
     },
+    isPriority: {
+      type: Boolean,
+      default: false
+    },
     status: {
       type: String,
       enum: Object.values(CATEGORY_STATUS)
@@ -37,9 +41,6 @@ const Category = new Schema(
       type: String
     },
     image: {
-      type: String
-    },
-    imageMenu: {
       type: String
     },
     imageFile: {
