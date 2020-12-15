@@ -237,28 +237,6 @@ export default {
           })
         }
         if (slug) {
-          blogs = await BlogTC.getResolver(
-            RESOLVER_FIND_MANY
-          ).resolve({
-            args: {
-              filter: {
-                status: BLOG_STATUS.PUBLISHED
-              },
-              limit: limit || 9,
-              skip: skip || 0
-            }
-          })
-
-          total = await BlogTC.getResolver(
-            RESOLVER_COUNT
-          ).resolve({
-            args: {
-              filter: {
-                status: BLOG_STATUS.PUBLISHED
-              }
-            }
-          })
-
           category = await CategoryTC.getResolver(
             RESOLVER_FIND_ONE
           ).resolve({
@@ -269,6 +247,32 @@ export default {
               }
             }
           })
+          if (category) {
+            blogs = await BlogTC.getResolver(
+              RESOLVER_FIND_MANY
+            ).resolve({
+              args: {
+                filter: {
+                  category: category._id,
+                  status: BLOG_STATUS.PUBLISHED
+                },
+                limit: limit || 9,
+                skip: skip || 0
+              }
+            })
+
+            total = await BlogTC.getResolver(
+              RESOLVER_COUNT
+            ).resolve({
+              args: {
+                filter: {
+                  category: category._id,
+                  status: BLOG_STATUS.PUBLISHED
+                }
+              }
+            })
+
+          }
         }
 
         return {

@@ -40,6 +40,12 @@ const Product = new Schema(
     application: {
       type: String
     },
+    packing: {
+      type: String
+    },
+    preservation: {
+      type: String
+    },
     recipeSuggestion: {
       type: String
     }
