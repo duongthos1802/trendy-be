@@ -52,3 +52,8 @@ export const SORT_BY = {
   DATE_ASC: 'date_DSC',
   DATE_DESC: 'date_DESC'
 }
+
+export const BANNER_STATUS = {
+  PUBLISHED: 'Published',
+  DELETED: 'Deleted'
+}

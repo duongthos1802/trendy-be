@@ -10,7 +10,7 @@ import {
 import { pageHelper } from '../../models/extensions'
 import { CATEGORY_FEATURE_COUNT, PRODUCT_IN_CATEGORY_FEATURE_COUNT, RECIPE_IN_CATEGORY_FEATURE_COUNT } from '../../constants'
 import CategoryTC from '../composer/category'
-import { PRODUCT_STATUS, RECIPE_STATUS, CATEGORY_OPTION, CATEGORY_STATUS } from '../../constants/enum'
+import { PRODUCT_STATUS, RECIPE_STATUS, CATEGORY_OPTION, CATEGORY_STATUS, BANNER_STATUS } from '../../constants/enum'
 import { CategoryOption } from '../composer/enum'
 
 export default {
@@ -34,7 +34,8 @@ export default {
           RESOLVER_FIND_BY_ID
         ).resolve({
           args: {
-            _id: config.configBanner.key
+            _id: config.configBanner.key,
+            status: BANNER_STATUS.PUBLISHED
           }
         })
       } catch (error) {

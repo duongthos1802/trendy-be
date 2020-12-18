@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose'
 import timestamp from 'mongoose-timestamp'
+import { BANNER_STATUS } from '../constants/enum'
 
 const Banner = new Schema({
   name: {
@@ -48,6 +49,11 @@ const Banner = new Schema({
   bannerGroup: {
     type: Schema.Types.ObjectId,
     ref: 'BannerGroup'
+  },
+  status: {
+    type: String,
+    enum: Object.values(BANNER_STATUS),
+
   }
 })
 
