@@ -34,8 +34,7 @@ export default {
           RESOLVER_FIND_BY_ID
         ).resolve({
           args: {
-            _id: config.configBanner.key,
-            status: BANNER_STATUS.PUBLISHED
+            _id: config.configBanner.key
           }
         })
       } catch (error) {
