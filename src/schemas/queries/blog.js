@@ -127,7 +127,7 @@ export default {
     resolve: async (_, { where }, context, info) => {
       try {
 
-        const { _id, slug } = where
+        const { _id, slug, type } = where
 
         const searchBlogFeatures = {
           blogFeatures: [],
@@ -168,6 +168,7 @@ export default {
               filter: {
                 categoryId: _id,
                 status: BLOG_STATUS.PUBLISHED,
+                type: type
               },
               limit: 5
             }
