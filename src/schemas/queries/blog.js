@@ -15,7 +15,7 @@ import { sortHelper } from '../../models/extensions'
 import { stringHelper } from '../../extensions'
 import { isBuffer } from 'lodash'
 import CategoryTC from '../composer/category'
-import { CATEGORY_STATUS, BLOG_STATUS } from '../../constants/enum'
+import { CATEGORY_STATUS, BLOG_STATUS, BLOG_TYPE } from '../../constants/enum'
 
 const BlogTC = composer.BlogTC
 
@@ -254,7 +254,8 @@ export default {
               args: {
                 filter: {
                   category: category._id,
-                  status: BLOG_STATUS.PUBLISHED
+                  status: BLOG_STATUS.PUBLISHED,
+                  type: BLOG_TYPE.BLOG
                 },
                 limit: limit || 9,
                 skip: skip || 0
@@ -267,13 +268,68 @@ export default {
               args: {
                 filter: {
                   category: category._id,
-                  status: BLOG_STATUS.PUBLISHED
+                  status: BLOG_STATUS.PUBLISHED,
+                  type: BLOG_TYPE.BLOG
                 }
               }
             })
 
           }
         }
+
+        return {
+          category,
+          blogs,
+          total
+        }
+
+      } catch (error) {
+
+      }
+    }
+  },
+  searchBlogByOption: {
+    type: composer.BlogCustomTC,
+    args: {
+      where: 'JSON'
+    },
+    resolve: async (_, { where }, context, info) => {
+      try {
+
+        let category = null
+        let blogs = []
+        let total = 0
+
+        const {
+          limit,
+          skip
+        } = where
+
+
+        blogs = await BlogTC.getResolver(
+          RESOLVER_FIND_MANY
+        ).resolve({
+          args: {
+            filter: {
+              status: BLOG_STATUS.PUBLISHED,
+              type: BLOG_TYPE.BLOG
+            },
+            limit: limit || 9,
+            skip: skip || 0
+          }
+        })
+
+        total = await BlogTC.getResolver(
+          RESOLVER_COUNT
+        ).resolve({
+          args: {
+            filter: {
+              status: BLOG_STATUS.PUBLISHED,
+              type: BLOG_TYPE.BLOG
+            }
+          }
+        })
+
 
         return {
           category,

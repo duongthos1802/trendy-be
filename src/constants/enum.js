@@ -37,6 +37,11 @@ export const BLOG_STATUS = {
   DELETED: 'Deleted'
 }
 
+export const BLOG_TYPE = {
+  BLOG: 'Blog',
+  INSPIRED: 'Inspired'
+}
+
 export const USER_STATUS = {
   NORMAL: 'Normal',
   SUSPENDED: 'Suspended',

@@ -1,7 +1,7 @@
 import mongoose, { Schema } from 'mongoose'
 import timestamp from 'mongoose-timestamp'
 // constants
-import { BLOG_STATUS } from '../constants/enum'
+import { BLOG_STATUS, BLOG_TYPE } from '../constants/enum'
 
 const Blog = new Schema(
   {
@@ -44,18 +44,13 @@ const Blog = new Schema(
     picturesThumbnails: {
       type: [String]
     },
+    type: {
+      type: String,
+      enum: Object.values(BLOG_TYPE)
+    },
     status: {
       type: String,
       enum: Object.values(BLOG_STATUS)
-    },
-    metaTitle: {
-      type: String
-    },
-    metaDescription: {
-      type: String
-    },
-    metaKeyword: {
-      type: String
     },
     images: [
       {
