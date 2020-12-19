@@ -288,6 +288,7 @@ export default {
       }
     }
   },
+
   searchBlogByOption: {
     type: composer.BlogCustomTC,
     args: {
@@ -341,5 +342,128 @@ export default {
 
       }
     }
-  }
+  },
+
+  searchInspiredByOption: {
+    type: composer.BlogCustomTC,
+    args: {
+      where: 'JSON'
+    },
+    resolve: async (_, { where }, context, info) => {
+      try {
+
+        let category = null
+        let blogs = []
+        let total = 0
+
+        const {
+          limit,
+          skip
+        } = where
+
+
+        blogs = await BlogTC.getResolver(
+          RESOLVER_FIND_MANY
+        ).resolve({
+          args: {
+            filter: {
+              status: BLOG_STATUS.PUBLISHED,
+              type: BLOG_TYPE.INSPIRED
+            },
+            limit: limit || 9,
+            skip: skip || 0
+          }
+        })
+
+        total = await BlogTC.getResolver(
+          RESOLVER_COUNT
+        ).resolve({
+          args: {
+            filter: {
+              status: BLOG_STATUS.PUBLISHED,
+              type: BLOG_TYPE.INSPIRED
+            }
+          }
+        })
+        return {
+          category,
+          blogs,
+          total
+        }
+
+      } catch (error) {
+
+      }
+    }
+  },
+  searchInspiredBySlugId: {
+    type: composer.BlogCustomTC,
+    args: {
+      where: 'JSON'
+    },
+    resolve: async (_, { where }, context, info) => {
+      try {
+
+        let category = null
+        let blogs = []
+        let total = 0
+
+        const {
+          slug,
+          limit,
+          skip
+        } = where
+
+        if (slug) {
+          category = await CategoryTC.getResolver(
+            RESOLVER_FIND_ONE
+          ).resolve({
+            args: {
+              filter: {
+                slug: slug,
+                status: CATEGORY_STATUS.PUBLISHED
+              }
+            }
+          })
+          if (category) {
+            blogs = await BlogTC.getResolver(
+              RESOLVER_FIND_MANY
+            ).resolve({
+              args: {
+                filter: {
+                  category: category._id,
+                  status: BLOG_STATUS.PUBLISHED,
+                  type: BLOG_TYPE.INSPIRED
+                },
+                limit: limit || 9,
+                skip: skip || 0
+              }
+            })
+
+            total = await BlogTC.getResolver(
+              RESOLVER_COUNT
+            ).resolve({
+              args: {
+                filter: {
+                  category: category._id,
+                  status: BLOG_STATUS.PUBLISHED,
+                  type: BLOG_TYPE.INSPIRED
+                }
+              }
+            })
+
+          }
+        }
+
+        return {
+          category,
+          blogs,
+          total
+        }
+
+      } catch (error) {
+
+      }
+    }
+  },
 }
