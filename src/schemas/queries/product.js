@@ -1,8 +1,8 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose"
 // models
-import models from '../../models'
+import models from "../../models"
 // composer
-import composer from '../composer'
+import composer from "../composer"
 // constants
 import {
   RESOLVER_FIND_MANY,
@@ -10,12 +10,13 @@ import {
   RESOLVER_PAGINATION,
   RESOLVER_CONNECTION,
   RESOLVER_PRODUCT_COUNT,
-  RESOLVER_FIND_ONE, RESOLVER_COUNT
-} from '../../constants/resolver'
+  RESOLVER_FIND_ONE,
+  RESOLVER_COUNT,
+} from "../../constants/resolver"
 // extensions
-import { stringHelper } from '../../extensions'
-import { pageHelper, sortHelper } from '../../models/extensions'
-import { CATEGORY_STATUS, PRODUCT_STATUS } from '../../constants/enum'
+import { stringHelper } from "../../extensions"
+import { pageHelper, sortHelper } from "../../models/extensions"
+import { CATEGORY_STATUS, PRODUCT_STATUS } from "../../constants/enum"
 
 const ProductTC = composer.ProductTC
 
@@ -43,25 +44,24 @@ export default {
           args: {
             filter: {
               _id: config.configCategory.key,
-              status: CATEGORY_STATUS.PUBLISHED
-            }
-          }
+              status: CATEGORY_STATUS.PUBLISHED,
+            },
+          },
         })
         return configCategory
-
       } catch (error) {
-        console.log('eror', error)
+        console.log("eror", error)
         throw new Error(error)
       }
-    }
+    },
   },
   searchProducts: {
     type: composer.SearchProductTC,
     args: {
-      where: 'JSON',
-      skip: 'Int',
-      first: 'Int',
-      sortBy: 'String'
+      where: "JSON",
+      skip: "Int",
+      first: "Int",
+      sortBy: "String",
     },
     resolve: async (_, { skip, first, where, sortBy }, context, info) => {
       // try {
@@ -69,30 +69,26 @@ export default {
       let aggregateClause = []
       const searchProduct = {
         total: 0,
-        items: []
+        items: [],
       }
 
       if (where) {
-        const {
-          keyword,
-          status,
-          category
-        } = where
+        const { keyword, status, category } = where
         // search by categoryId
         if (category) {
           //get category
           const cat = await models.Category.findOne({
-            _id: mongoose.Types.ObjectId(category)
+            _id: mongoose.Types.ObjectId(category),
           }).exec()
           if (cat !== null) {
             optionMatchClause.category = cat._id
           }
         }
         //search keyword
-        if (keyword && keyword !== '') {
+        if (keyword && keyword !== "") {
           optionMatchClause.name = stringHelper.regexMongooseKeyword(keyword)
         }
-        if (status && status !== '') {
+        if (status && status !== "") {
           optionMatchClause.status = stringHelper.regexMongooseKeyword(status)
         }
       }
@@ -104,14 +100,14 @@ export default {
       //group items
       aggregateClause.push({
         $group: {
-          _id: '$_id',
-          items: { $last: '$$ROOT' }
-        }
+          _id: "$_id",
+          items: { $last: "$$ROOT" },
+        },
       })
 
       let sortByProduct = sortHelper.getSortProduct(sortBy)
       sortByProduct = {
-        ...sortByProduct
+        ...sortByProduct,
       }
 
       aggregateClause.push({ $sort: sortByProduct })
@@ -120,18 +116,18 @@ export default {
         $group: {
           _id: null,
           count: { $sum: 1 },
-          entries: { $push: '$items' }
-        }
+          entries: { $push: "$items" },
+        },
       })
 
       aggregateClause.push({
         $project: {
           _id: 0,
-          total: '$count',
+          total: "$count",
           items: {
-            $slice: ['$entries', skip || 0, first || 10]
-          }
-        }
+            $slice: ["$entries", skip || 0, first || 10],
+          },
+        },
       })
       const products = await models.Product.aggregate(aggregateClause)
       // find products with clauses
@@ -144,20 +140,16 @@ export default {
       }
 
       return searchProduct
-    }
+    },
   },
 
   // get product level 1
   searchProductsBySlug: {
     type: composer.ProductCustomTC,
-    args: { where: 'JSON' },
+    args: { where: "JSON" },
     resolve: async (_, { where }, context, info) => {
       try {
-        const {
-          slug,
-          limit,
-          skip
-        } = where
+        const { slug, limit, skip } = where
         let category = null
         let categories = []
         let products = []
@@ -169,9 +161,9 @@ export default {
           args: {
             filter: {
               slug: slug,
-              status: "Published"
-            }
-          }
+              status: "Published",
+            },
+          },
         })
 
         if (category && category._id) {
@@ -181,59 +173,84 @@ export default {
             args: {
               filter: {
                 parentId: category._id,
-                status: "Published"
-              }
-            }
+                status: "Published",
+              },
+            },
           })
         }
 
-        products = await ProductTC.getResolver(
-          RESOLVER_FIND_MANY
-        ).resolve({
+        products = await ProductTC.getResolver(RESOLVER_FIND_MANY).resolve({
           args: {
             filter: {
-              status: "Published"
+              status: "Published",
             },
             limit: limit || 9,
-            skip: skip || 0
-          }
+            skip: skip || 0,
+          },
         })
 
-        total = await ProductTC.getResolver(
-          RESOLVER_COUNT
-        ).resolve({
+        total = await ProductTC.getResolver(RESOLVER_COUNT).resolve({
           args: {
             filter: {
-              status: "Published"
-            }
-          }
+              status: "Published",
+            },
+          },
         })
 
         return {
           category,
           categories,
           products,
-          total
+          total,
         }
+      } catch (error) {}
+    },
+  },
 
+  getProductsFE: {
+    type: composer.ProductCustomTC,
+    args: { where: "JSON" },
+    resolve: async (_, { where }, context, info) => {
+      try {
+        const { limit, skip } = where
+        let products = []
+        let total = 0
+
+        products = await ProductTC.getResolver(RESOLVER_FIND_MANY).resolve({
+          args: {
+            filter: {
+              status: "Published",
+            },
+            limit: limit || 9,
+            skip: skip || 0,
+          },
+        })
+
+        total = await ProductTC.getResolver(RESOLVER_COUNT).resolve({
+          args: {
+            filter: {
+              status: "Published",
+            },
+          },
+        })
+
+        return {
+          products,
+          total,
+        }
       } catch (error) {
-
+        throw new Error("Error getProductsFE")
       }
-    }
+    },
   },
 
   // get Product > level 1
   searchProductsBySlugId: {
     type: composer.ProductCustomTC,
-    args: { where: 'JSON' },
+    args: { where: "JSON" },
     resolve: async (_, { where }, context, info) => {
       try {
-        const {
-          slug,
-          _id,
-          limit,
-          skip
-        } = where
+        const { slug, _id, limit, skip } = where
         let category = null
         let categories = []
         let products = []
@@ -245,8 +262,8 @@ export default {
           ).resolve({
             args: {
               _id: _id,
-              status: CATEGORY_STATUS.PUBLISHED
-            }
+              status: CATEGORY_STATUS.PUBLISHED,
+            },
           })
 
           products = await composer.ProductTC.getResolver(
@@ -255,20 +272,18 @@ export default {
             args: {
               filter: {
                 category: _id,
-                status: PRODUCT_STATUS.PUBLISHED
+                status: PRODUCT_STATUS.PUBLISHED,
               },
               limit: limit || 9,
-              skip: skip || 0
-            }
+              skip: skip || 0,
+            },
           })
-          total = await composer.ProductTC.getResolver(
-            RESOLVER_COUNT
-          ).resolve({
+          total = await composer.ProductTC.getResolver(RESOLVER_COUNT).resolve({
             args: {
               filter: {
-                category: _id
-              }
-            }
+                category: _id,
+              },
+            },
           })
         }
 
@@ -279,9 +294,9 @@ export default {
             args: {
               filter: {
                 slug: slug,
-                status: CATEGORY_STATUS.PUBLISHED
-              }
-            }
+                status: CATEGORY_STATUS.PUBLISHED,
+              },
+            },
           })
 
           if (categoriesProduct && categoriesProduct._id) {
@@ -291,9 +306,9 @@ export default {
               args: {
                 filter: {
                   parentId: categoriesProduct._id,
-                  status: CATEGORY_STATUS.PUBLISHED
-                }
-              }
+                  status: CATEGORY_STATUS.PUBLISHED,
+                },
+              },
             })
           }
         }
@@ -302,12 +317,11 @@ export default {
           category,
           categories,
           products,
-          total
+          total,
         }
-
       } catch (error) {
         throw new Error(error)
       }
-    }
+    },
   },
 }
