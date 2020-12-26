@@ -10,8 +10,8 @@ const DATABASE_HOST = process.env.DATABASE_HOST
 const DATABASE_USER = process.env.DATABASE_USER
 const DATABASE_PASSWORD = process.env.DATABASE_PASSWORD
 
-// const connectionUri = `mongodb://${DATABASE_USER}:${DATABASE_PASSWORD}@${DATABASE_HOST}/${DATABASE_NAME}`
-const connectionUri = `mongodb+srv://trendy_dev:S45seDNSBtdeNjt@cluster0.ub7dv.mongodb.net/<trendy_dev>?retryWrites=true&w=majority`
+const connectionUri = `mongodb://${DATABASE_USER}:${DATABASE_PASSWORD}@${DATABASE_HOST}/${DATABASE_NAME}`
+// const connectionUri = `mongodb+srv://trendy_dev:S45seDNSBtdeNjt@cluster0.ub7dv.mongodb.net/<trendy_dev>?retryWrites=true&w=majority`
 
 console.log("connectionUri......", connectionUri)
 const connection = mongoose.connect(connectionUri, {
