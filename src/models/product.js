@@ -48,7 +48,11 @@ const Product = new Schema(
     },
     recipeSuggestion: {
       type: String
-    }
+    },
+    recipes: [{
+      type: Schema.Types.ObjectId,
+      ref: 'Recipe'
+    }],
   },
   { collection: 'products' }
 )
