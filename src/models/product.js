@@ -49,6 +49,16 @@ const Product = new Schema(
     recipeSuggestion: {
       type: String
     },
+    productSuggestion: {
+      type: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Product'
+      }]
+    },
+    goodProduct: {
+      type: Boolean,
+      default: false
+    },
     recipes: [{
       type: Schema.Types.ObjectId,
       ref: 'Recipe'

@@ -34,19 +34,19 @@ ProductTC.addRelation('category', {
   projection: { category: 1 }
 })
 
-// ProductTC.addRelation('category', {
-//   resolver: () => composer.CategoryTC.getResolver(RESOLVER_FIND_MANY),
-//   prepareArgs: {
-//     filter: (source) => ({
-//       _operators: {
-//         _id: {
-//           in: source.category
-//         }
-//       }
-//     })
-//   },
-//   projection: { category: 1 }
-// })
+ProductTC.addRelation('productSuggestion', {
+  resolver: () => composer.ProductTC.getResolver(RESOLVER_FIND_MANY),
+  prepareArgs: {
+    filter: (source) => ({
+      _operators: {
+        _id: {
+          in: source.productSuggestion
+        }
+      }
+    })
+  },
+  projection: { productSuggestion: 1 }
+})
 
 ProductTC.addRelation('recipes', {
   resolver: () => composer.RecipeTC.getResolver(RESOLVER_FIND_MANY),
