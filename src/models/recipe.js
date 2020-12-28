@@ -45,7 +45,17 @@ const Recipe = new Schema(
     ],
     pictures: {
       type: [String]
-    }
+    },
+    recipeSuggestion: {
+      type: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Recipe'
+      }]
+    },
+    goodRecipe: {
+      type: Boolean,
+      default: false
+    },
   },
   { collection: 'recipes' }
 )

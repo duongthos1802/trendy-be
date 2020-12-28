@@ -24,13 +24,27 @@ export const RecipeTC = composeWithDataLoader(
   }
 )
 
-// RecipeTC.addRelation('category', {
-//   resolver: () => composer.CategoryTC.getResolver(RESOLVER_FIND_BY_ID),
-//   prepareArgs: {
-//     _id: (source) => source.category
-//   },
-//   projection: { category: 1 }
-// })
+RecipeTC.addRelation('category', {
+  resolver: () => composer.CategoryTC.getResolver(RESOLVER_FIND_BY_ID),
+  prepareArgs: {
+    _id: (source) => source.category
+  },
+  projection: { category: 1 }
+})
+
+RecipeTC.addRelation('recipeSuggestion', {
+  resolver: () => composer.RecipeTC.getResolver(RESOLVER_FIND_MANY),
+  prepareArgs: {
+    filter: (source) => ({
+      _operators: {
+        _id: {
+          in: source.recipeSuggestion
+        }
+      }
+    })
+  },
+  projection: { recipeSuggestion: 1 }
+})
 
 RecipeTC.addRelation('category', {
   resolver: () => composer.CategoryTC.getResolver(RESOLVER_FIND_MANY),
