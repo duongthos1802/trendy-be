@@ -143,12 +143,13 @@ export default {
           const {
             configCategory,
             configCategorySecond,
-            configCategoryThird
+            configCategoryThird,
+            configCategoryFour
           } = config
 
 
 
-          if (configCategory || configCategorySecond || configCategoryThird) {
+          if (configCategory || configCategorySecond || configCategoryThird || configCategoryFour) {
 
             if (configCategory && configCategory.key) {
               idWhereClause.push(configCategory.key)
@@ -160,6 +161,10 @@ export default {
 
             if (configCategoryThird && configCategoryThird.key) {
               idWhereClause.push(configCategoryThird.key)
+            }
+
+            if (configCategoryFour && configCategoryFour.key) {
+              idWhereClause.push(configCategoryFour.key)
             }
           }
         }
