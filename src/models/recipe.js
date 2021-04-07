@@ -46,6 +46,12 @@ const Recipe = new Schema(
     pictures: {
       type: [String]
     },
+    products: {
+      type: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Product'
+      }]
+    },
     recipeSuggestion: {
       type: [{
         type: Schema.Types.ObjectId,

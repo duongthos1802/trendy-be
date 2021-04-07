@@ -60,6 +60,20 @@ RecipeTC.addRelation('category', {
   projection: { category: 1 }
 })
 
+ProductTC.addRelation('products', {
+  resolver: () => composer.ProductTC.getResolver(RESOLVER_FIND_MANY),
+  prepareArgs: {
+    filter: (source) => ({
+      _operators: {
+        _id: {
+          in: source.products
+        }
+      }
+    })
+  },
+  projection: { products: 1 }
+})
+
 // CUSTOM RESOLVER
 const resolverFindMany = RecipeTC.getResolver(RESOLVER_FIND_MANY)
 const resolverCount = RecipeTC.getResolver(RESOLVER_COUNT)
