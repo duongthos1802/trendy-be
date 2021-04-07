@@ -60,7 +60,7 @@ RecipeTC.addRelation('category', {
   projection: { category: 1 }
 })
 
-ProductTC.addRelation('products', {
+RecipeTC.addRelation('products', {
   resolver: () => composer.ProductTC.getResolver(RESOLVER_FIND_MANY),
   prepareArgs: {
     filter: (source) => ({
