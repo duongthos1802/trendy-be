@@ -73,7 +73,7 @@ export default {
       }
 
       if (where) {
-        const { keyword, status, category } = where
+        const { keyword, status, category, goodProduct } = where
         // search by categoryId
         if (category) {
           //get category
@@ -91,6 +91,10 @@ export default {
         if (status && status !== "") {
           optionMatchClause.status = stringHelper.regexMongooseKeyword(status)
         }
+
+        if (goodProduct) {
+          optionMatchClause.goodProduct = true
+        }
       }
 
       if (Object.keys(optionMatchClause).length > 0) {
@@ -105,7 +109,7 @@ export default {
         },
       })
 
-      let sortByProduct = sortHelper.getSortProduct(sortBy)
+      let sortByProduct = sortHelper.getSortProduct('date_DESC')
       sortByProduct = {
         ...sortByProduct,
       }
