@@ -260,6 +260,7 @@ export default {
                   status: BLOG_STATUS.PUBLISHED,
                   type: BLOG_TYPE.BLOG
                 },
+                sort: 'date_DESC',
                 limit: limit || 9,
                 skip: skip || 0
               }
