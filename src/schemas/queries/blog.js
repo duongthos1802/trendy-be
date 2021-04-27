@@ -266,6 +266,8 @@ export default {
               }
             })
 
+            console.log('blogs............', blogs);
+
             total = await BlogTC.getResolver(
               RESOLVER_COUNT
             ).resolve({
@@ -365,7 +367,6 @@ export default {
           limit,
           skip
         } = where
-
 
         blogs = await BlogTC.getResolver(
           RESOLVER_FIND_MANY
