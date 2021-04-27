@@ -375,6 +375,7 @@ export default {
               status: BLOG_STATUS.PUBLISHED,
               type: BLOG_TYPE.INSPIRED
             },
+            sort: 'date_DESC',
             limit: limit || 9,
             skip: skip || 0
           }
@@ -440,6 +441,7 @@ export default {
                   status: BLOG_STATUS.PUBLISHED,
                   type: BLOG_TYPE.INSPIRED
                 },
+                sort: 'date_DESC',
                 limit: limit || 9,
                 skip: skip || 0
               }
