@@ -162,18 +162,17 @@ export default {
 
         if (_id) {
           searchBlogFeatures.blogFeatures = await BlogTC.getResolver(
-            RESOLVER_BLOG_FIND_MANY
+            RESOLVER_FIND_MANY
           ).resolve({
             args: {
               filter: {
-                category: _id,
+                categoryId: _id,
                 status: BLOG_STATUS.PUBLISHED,
                 type: type
-
               },
               sort: 'date_DESC',
               limit: 5,
-              skip:  0
+              skip: 0
             }
           })
         }
