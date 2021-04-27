@@ -170,6 +170,7 @@ export default {
                 status: BLOG_STATUS.PUBLISHED,
                 type: type
               },
+              sort: 'date_DESC',
               limit: 5
             }
           })
@@ -211,6 +212,7 @@ export default {
                 category: _id,
                 status: BLOG_STATUS.PUBLISHED
               },
+              sort: 'date_DESC',
               limit: limit || 9,
               skip: skip || 0
             }
@@ -316,6 +318,7 @@ export default {
               status: BLOG_STATUS.PUBLISHED,
               type: BLOG_TYPE.BLOG
             },
+            sort: 'date_DESC',
             limit: limit || 9,
             skip: skip || 0
           }
