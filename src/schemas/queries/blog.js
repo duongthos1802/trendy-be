@@ -327,6 +327,8 @@ export default {
           }
         })
 
+        console.log('blogs...........', blogs);
+
         total = await BlogTC.getResolver(
           RESOLVER_COUNT
         ).resolve({
